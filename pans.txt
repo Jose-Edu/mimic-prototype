@@ -1,8 +1,17 @@
 ToDo:
 
-* Ajustar docs
-* Criar artigos faltantes:
-    * Deltas
-    * Eventos Mimic
-    * Value Types
+* Criar artigos:
     * Mimic SDK
+    * Migrations
+    * Deltas
+    * Modos de execução
+    * Game states
+    * Eventos Mimic / mimic_logs
+    * Rules
+    * Roles e permissões
+    * Value Types
+    * Fichas / Atributos / Ações / Geradores * Criações conjuntas
+    * Testes / RNG
+    * Mapas * Elementos em formatos vetoriais 
+    * Globais
+    * Tags / Descrições
