@@ -73,6 +73,7 @@ Table mimic_sheet_types {
   id uuid [primary key, not null]
   name varchar [not null]
   category enum("other", "player", "npc", "item", "object") [not null]
+  group_creation bool [not null]
   id_validation_rule uuid [not null]
   id_compose_rule uuid [not null]
   id_is_created_rule uuid
@@ -464,6 +465,10 @@ Table mimic_map_token {
   angle_b integer [not null] /*0-360*/
   angle_c integer [not null] /*0-360*/
   solid_level integer [not null]
+  shape enum("cube", "eplise", "ring", "line", "cone", "gout", "diamond", "triangle") [not null]
+  shape_a integer
+  shape_b integer
+  shape_c integer
 }
 Ref: "mimic_map_token"."id" > "mimic_entities"."id"
 Ref: "mimic_map_token"."id_sheet" > "mimic_sheets"."id"

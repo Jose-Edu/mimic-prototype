@@ -10,7 +10,7 @@ ToDo:
     * Rules
     * Roles e permissões
     * Value Types
-    * Fichas / Atributos / Ações / Geradores * Criações conjuntas
+    * Fichas / Atributos / Ações / Geradores
     * Testes / RNG
     * Mapas * Elementos em formatos vetoriais 
     * Globais
