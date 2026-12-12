@@ -12,6 +12,6 @@ ToDo:
     * Value Types
     * Fichas / Atributos / Ações / Geradores
     * Testes / RNG
-    * Mapas * Elementos em formatos vetoriais 
+    * Mapas
     * Globais
     * Tags / Descrições
