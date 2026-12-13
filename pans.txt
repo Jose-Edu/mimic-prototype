@@ -12,6 +12,9 @@ ToDo:
     * Mapas
     * Usuários, Roles e permissões
     * Eventos Mimic / mimic_logs
+    * Modos de execução*
     * Migrations*
     * Deltas*
-    * Modos de execução*
+    * Mimic verify
+    * Mimic simulate
+    * Mimic rollback
