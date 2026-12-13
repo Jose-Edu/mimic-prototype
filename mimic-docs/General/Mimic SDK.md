@@ -1,0 +1,4 @@
+
+Mimic SDK é uma ferramenta de desenvolvimento que trás uma solução que permite representar e gerenciar sistemas de RPG de mesa como dados estruturados, servindo como base para um ecossistema de aplicações que podem construir, analisar ou consumir tais sistemas sob esse protocolo. A ideia do Mimic é que qualquer sistema que seja implementado no seu protocolo já possa ser usado em qualquer app que possua compatibilidade como o Mimic, permitindo disponibilidades como documentações e analises automáticas, roladores de dados, gestores/geradores de fichas e etc.
+
+O Mimic usa uma base de dados relacional, registrando a estrutura e dados do sistema dentro do seu schema fixo de tabelas, tendo o consumo desses dados através de um serviço que pode ser subido para consumo.

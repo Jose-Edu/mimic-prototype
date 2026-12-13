@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "1da48cac79f22b57",
+        "id": "327f3684a50d56e7",
         "type": "tabs",
         "children": [
           {
-            "id": "41e89890a89b8dd5",
+            "id": "72176b19281740bd",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "General/Modos de execução.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Nova aba"
+              "title": "Modos de execução"
             }
           }
         ]
@@ -184,34 +188,35 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "41e89890a89b8dd5",
+  "active": "72176b19281740bd",
   "lastOpenFiles": [
+    "General/Mimic SDK.md",
+    "General/Mimic Migrations.md",
+    "General/Modos de execução.md",
+    "General/Mimic Deltas.md",
+    "mimic_systems.md",
+    "Rules/Rules.md",
+    "mimic_migrations.md",
+    "mimic_generator_step_action.md",
+    "General",
+    "mimic_entity_attribute.md",
+    "mimic_description_variants.md",
+    "mimic_description_description_variant.md",
+    "mimic_attribute_items.md",
+    "mimic_actions.md",
+    "mimic_action_type_generator_type.md",
+    "mimic_access.md",
     "file:/home/joseduardo/Downloads/analise-contrato-tutorial-heaven.md",
     "mimic_game_states.md",
-    "mimic_actions.md",
     "mimic_action_types.md",
     "mimic_sheet_generator.md",
     "mimic_sheet_action_attribute_entry.md",
     "mimic_sheet_action.md",
     "mimic_generators.md",
     "mimic_generator_types.md",
-    "mimic_generator_step_action.md",
-    "mimic_action_type_generator_type.md",
-    "mimic_access.md",
     "Rules/Base das Rules.md",
     "Rules/Rule methods.md",
     "Rules/Rules de action.md",
-    "Rules/Rules de relationship.md",
-    "Rules/Rules de validation.md",
-    "Rules/Rules de math.md",
-    "Rules/Rules.md",
-    "mimic_value_types.md",
-    "mimic_users.md",
-    "mimic_user_system.md",
-    "mimic_user_role.md",
-    "mimic_user_access.md",
-    "mimic_tests.md",
-    "mimic_test_types.md",
     "Rules"
   ]
 }

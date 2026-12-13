@@ -1,17 +1,17 @@
 ToDo:
 
 * Criar artigos:
-    * Mimic SDK
-    * Migrations
-    * Deltas
-    * Modos de execução
-    * Game states
-    * Eventos Mimic / mimic_logs
-    * Rules
-    * Roles e permissões
+    * SDK*
     * Value Types
+    * Entities / Tags / Descrições
+    * Rules*
     * Fichas / Atributos / Ações / Geradores
+    * Globais
+    * Game states
     * Testes / RNG
     * Mapas
-    * Globais
-    * Tags / Descrições
+    * Usuários, Roles e permissões
+    * Eventos Mimic / mimic_logs
+    * Migrations*
+    * Deltas*
+    * Modos de execução*
