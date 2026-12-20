@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "General/Modos de execução.md",
+                "file": "General/Value Types.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Modos de execução"
+              "title": "Value Types"
             }
           }
         ]
@@ -190,10 +190,12 @@
   },
   "active": "72176b19281740bd",
   "lastOpenFiles": [
-    "General/Mimic SDK.md",
-    "General/Mimic Migrations.md",
-    "General/Modos de execução.md",
+    "mimic_value_types.md",
+    "General/Value Types.md",
     "General/Mimic Deltas.md",
+    "General/Mimic Migrations.md",
+    "General/Mimic SDK.md",
+    "General/Modos de execução.md",
     "mimic_systems.md",
     "Rules/Rules.md",
     "mimic_migrations.md",
@@ -215,8 +217,6 @@
     "mimic_generators.md",
     "mimic_generator_types.md",
     "Rules/Base das Rules.md",
-    "Rules/Rule methods.md",
-    "Rules/Rules de action.md",
     "Rules"
   ]
 }

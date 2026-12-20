@@ -1,8 +1,24 @@
 ToDo:
 
+* Atualizar
+    * mimic_roles
+    * mimic_rules
+    * mimic_rule_entity
+    * mimic_attributes
+    + mimic_attribute_entries
+    * mimic_entity_attribute_entries
+    * mimic_tests
+    + mimic_actual_turn_members
+    + mimic_event_branches
+    * mimic_event_logs
+    * mimic_entities
+    * mimic_map_token
+    * mimic_sheet_action_attribute_entries
+    * mimic_sheet_type_sheet_type
+
 * Criar artigos:
     * SDK*
-    * Value Types
+    * Value Types*
     * Entities / Tags / Descrições
     * Rules*
     * Fichas / Atributos / Ações / Geradores

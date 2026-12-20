@@ -19,22 +19,22 @@ Table mimic_user_system {
   id_user uuid [primary key, not null]
   id_system uuid [primary key, not null]
 }
-Ref: "mimic_user_system"."id_user" > "mimic_users"."id"
-Ref: "mimic_user_system"."id_system" > "mimic_systems"."id"
+Ref: "mimic_user_system"."id_user" - "mimic_users"."id"
+Ref: "mimic_user_system"."id_system" - "mimic_systems"."id"
 
 Table mimic_user_role {
   id_user uuid [primary key, not null]
   id_role uuid [primary key, not null]
 }
-Ref: "mimic_user_role"."id_user" > "mimic_users"."id"
-Ref: "mimic_user_role"."id_role" > "mimic_roles"."id"
+Ref: "mimic_user_role"."id_user" - "mimic_users"."id"
+Ref: "mimic_user_role"."id_role" - "mimic_roles"."id"
 
 Table mimic_user_access {
   id_user uuid [primary key, not null]
   id_access uuid [primary key, not null]
 }
-Ref: "mimic_user_access"."id_user" > "mimic_users"."id"
-Ref: "mimic_user_access"."id_access" > "mimic_access"."id"
+Ref: "mimic_user_access"."id_user" - "mimic_users"."id"
+Ref: "mimic_user_access"."id_access" - "mimic_access"."id"
 
 Table mimic_roles {
   id uuid [primary key, not null]
@@ -44,7 +44,7 @@ Table mimic_roles {
   category_fit enum("total", "partial") [not null]
   category enum("other", "actor", "master", "admin", "spectator", "open_actor", "tool_manager", "world_owner", "referee") [not null]
 }
-Ref: "mimic_roles"."id" > "mimic_entities"."id"
+Ref: "mimic_roles"."id" - "mimic_entities"."id"
 
 Table mimic_access {
   id uuid [primary key, not null]
@@ -58,16 +58,16 @@ Table mimic_access {
   can_delete boolean [not null]
   can_overwrite boolean [not null]
 }
-Ref: "mimic_access"."id_entity_to_access" > "mimic_entities"."id"
-Ref: "mimic_access"."id_game_state" > "mimic_game_states"."id"
-Ref: "mimic_access"."id" > "mimic_entities"."id"
+Ref: "mimic_access"."id_entity_to_access" >? "mimic_entities"."id"
+Ref: "mimic_access"."id_game_state" >? "mimic_game_states"."id"
+Ref: "mimic_access"."id" - "mimic_entities"."id"
 
 Table mimic_role_access {
   id_access uuid [primary key, not null]
   id_role uuid [primary key, not null]
 }
-Ref: "mimic_role_access"."id_role" > "mimic_roles"."id"
-Ref: "mimic_role_access"."id_access" > "mimic_access"."id"
+Ref: "mimic_role_access"."id_role" - "mimic_roles"."id"
+Ref: "mimic_role_access"."id_access" - "mimic_access"."id"
 
 Table mimic_sheet_types {
   id uuid [primary key, not null]
@@ -80,32 +80,32 @@ Table mimic_sheet_types {
   id_base_generator uuid
   id_default_group uuid
 }
-Ref: "mimic_sheet_types"."id" > "mimic_entities"."id"
+Ref: "mimic_sheet_types"."id" - "mimic_entities"."id"
 Ref: "mimic_sheet_types"."id_validation_rule" > "mimic_rules"."id"
-Ref: "mimic_sheet_types"."id_is_created_rule" > "mimic_rules"."id"
+Ref: "mimic_sheet_types"."id_is_created_rule" >? "mimic_rules"."id"
 Ref: "mimic_sheet_types"."id_compose_rule" > "mimic_rules"."id"
-Ref: "mimic_sheet_types"."id_base_generator" > "mimic_generators"."id"
-Ref: "mimic_sheet_types"."id_default_group" > "mimic_sheet_groups"."id"
+Ref: "mimic_sheet_types"."id_base_generator" >? "mimic_generators"."id"
+Ref: "mimic_sheet_types"."id_default_group" >? "mimic_sheet_groups"."id"
 
 Table mimic_sheets {
   id uuid [primary key, not null]
   id_sheet_type uuid [not null]
 }
-Ref: "mimic_sheets"."id" > "mimic_entities"."id"
+Ref: "mimic_sheets"."id" - "mimic_entities"."id"
 Ref: "mimic_sheets"."id_sheet_type" > "mimic_sheet_types"."id"
 
 Table mimic_sheet_groups {
   id uuid [primary key, not null]
   name varchar [not null]
 }
-Ref: "mimic_sheet_groups"."id" > "mimic_entities"."id"
+Ref: "mimic_sheet_groups"."id" - "mimic_entities"."id"
 
 Table mimic_sheet_group_sheet {
   id_sheet_group uuid [primary key, not null]
   id_sheet uuid [primary key, not null]
 }
-Ref: "mimic_sheet_group_sheet"."id_sheet_group" > "mimic_sheet_groups"."id"
-Ref: "mimic_sheet_group_sheet"."id_sheet" > "mimic_sheets"."id"
+Ref: "mimic_sheet_group_sheet"."id_sheet_group" - "mimic_sheet_groups"."id"
+Ref: "mimic_sheet_group_sheet"."id_sheet" - "mimic_sheets"."id"
 
 Table mimic_generator_types {
   id uuid [primary key, not null]
@@ -113,7 +113,7 @@ Table mimic_generator_types {
   id_validation_rule uuid [not null]
   id_compose_rule uuid [not null]
 }
-Ref: "mimic_generator_types"."id" > "mimic_entities"."id"
+Ref: "mimic_generator_types"."id" - "mimic_entities"."id"
 Ref: "mimic_generator_types"."id_validation_rule" > "mimic_rules"."id"
 Ref: "mimic_generator_types"."id_compose_rule" > "mimic_rules"."id"
 
@@ -123,7 +123,7 @@ Table mimic_generator_type_steps {
   id_validation_rule uuid [not null]
   name varchar [not null]
 }
-Ref: "mimic_generator_type_steps"."id" > "mimic_entities"."id"
+Ref: "mimic_generator_type_steps"."id" - "mimic_entities"."id"
 Ref: "mimic_generator_type_steps"."id_generator_type" > "mimic_generator_types"."id"
 Ref: "mimic_generator_type_steps"."id_validation_rule" > "mimic_rules"."id"
 
@@ -133,9 +133,9 @@ Table mimic_generators {
   id_super_generator uuid
   name varchar [not null]
 }
-Ref: "mimic_generators"."id" > "mimic_entities"."id"
+Ref: "mimic_generators"."id" - "mimic_entities"."id"
 Ref: "mimic_generators"."id_generator_type" > "mimic_generator_types"."id"
-Ref: "mimic_generators"."id_super_generator" > "mimic_generators"."id"
+Ref: "mimic_generators"."id_super_generator" >? "mimic_generators"."id"
 
 Table mimic_generator_steps {
   id uuid [primary key, not null]
@@ -144,17 +144,17 @@ Table mimic_generator_steps {
   id_validation_rule uuid
   name varchar [not null]
 }
-Ref: "mimic_generator_steps"."id" > "mimic_entities"."id"
+Ref: "mimic_generator_steps"."id" - "mimic_entities"."id"
 Ref: "mimic_generator_steps"."id_generator" > "mimic_generators"."id"
 Ref: "mimic_generator_steps"."id_generator_type_step" > "mimic_generator_type_steps"."id"
-Ref: "mimic_generator_steps"."id_validation_rule" > "mimic_rules"."id"
+Ref: "mimic_generator_steps"."id_validation_rule" >? "mimic_rules"."id"
 
 Table mimic_generator_step_action {
   id uuid [primary key, not null]
   id_generator_step uuid [not null]
   id_action uuid [not null]
 }
-Ref: "mimic_generator_step_action"."id" > "mimic_generator_steps"."id"
+Ref: "mimic_generator_step_action"."id" - "mimic_generator_steps"."id"
 Ref: "mimic_generator_step_action"."id_action" > "mimic_actions"."id"
 
 Table mimic_sheet_type_generator_type {
@@ -171,7 +171,7 @@ Table mimic_action_types {
   name varchar [not null]
   id_validation_rule uuid [not null]
 }
-Ref: "mimic_action_types"."id" > "mimic_entities"."id"
+Ref: "mimic_action_types"."id" - "mimic_entities"."id"
 Ref: "mimic_action_types"."id_validation_rule" > "mimic_rules"."id"
 
 Table mimic_actions {
@@ -180,7 +180,7 @@ Table mimic_actions {
   name varchar [not null]
   id_action_rule uuid [not null]
 }
-Ref: "mimic_actions"."id" > "mimic_entities"."id"
+Ref: "mimic_actions"."id" - "mimic_entities"."id"
 Ref: "mimic_actions"."id_action_type" > "mimic_action_types"."id"
 Ref: "mimic_actions"."id_action_rule" > "mimic_rules"."id"
 
@@ -188,8 +188,8 @@ Table mimic_action_type_generator_type {
   id_action_type uuid [primary key, not null]
   id_generator_type uuid [primary key, not null]
 }
-Ref: "mimic_action_type_generator_type"."id_action_type" > "mimic_action_types"."id"
-Ref: "mimic_action_type_generator_type"."id_generator_type" > "mimic_generator_types"."id"
+Ref: "mimic_action_type_generator_type"."id_action_type" - "mimic_action_types"."id"
+Ref: "mimic_action_type_generator_type"."id_generator_type" - "mimic_generator_types"."id"
 
 Table mimic_rules {
   id uuid [primary key, not null]
@@ -201,8 +201,8 @@ Table mimic_rules {
   relationship_strategy enum("manual", "by_name", "by_name_map")
   trigger_strategy enum("before", "after", "overwrite")
 }
-Ref: "mimic_rules"."id" > "mimic_entities"."id"
-Ref: "mimic_rules"."id_trigger_rule" > "mimic_rules"."id"
+Ref: "mimic_rules"."id" - "mimic_entities"."id"
+Ref: "mimic_rules"."id_trigger_rule" >? "mimic_rules"."id"
 
 Table mimic_rule_entity {
   id uuid [primary key, not null]
@@ -227,8 +227,8 @@ Table mimic_rngs {
   final_values integer[] [not null]
   type enum("other", "dice", "deck", "spinner") [not null]
 }
-Ref: "mimic_rngs"."id" > "mimic_entities"."id"
-Ref: "mimic_rngs"."id_filter_rule" > "mimic_rules"."id"
+Ref: "mimic_rngs"."id" - "mimic_entities"."id"
+Ref: "mimic_rngs"."id_filter_rule" >? "mimic_rules"."id"
 
 Table mimic_value_types {
   id uuid [primary key, not null]
@@ -253,12 +253,14 @@ Table mimic_attributes {
   is_constant boolean [default: false]
   min_size_value integer
   max_size_value integer
+  expected_min_size_value integer
+  expected_max_size_value integer
 }
-Ref: "mimic_attributes"."id" > "mimic_entities"."id"
+Ref: "mimic_attributes"."id" - "mimic_entities"."id"
 Ref: "mimic_attributes"."id_value_rule" > "mimic_rules"."id"
 Ref: "mimic_attributes"."value_type" > "mimic_value_types"."id"
-Ref: "mimic_attributes"."expected_value_entity" > "mimic_entities"."id"
-Ref: "mimic_attributes"."default_value_entity" > "mimic_entities"."id"
+Ref: "mimic_attributes"."expected_value_entity" >? "mimic_entities"."id"
+Ref: "mimic_attributes"."default_value_entity" >? "mimic_entities"."id"
 
 Table mimic_entity_attribute {
   id uuid [primary key, not null]
@@ -276,13 +278,14 @@ Table mimic_attribute_entries {
   attribute_entity uuid
   order integer [default: 1]
 }
-Ref: "mimic_attribute_entries"."attribute_entity" > "mimic_entities"."id"
+Ref: "mimic_attribute_entries"."attribute_entity" >? "mimic_entities"."id"
 
 Table mimic_entity_attribute_entries {
   id_entity_attribute uuid [primary key, not null]
   id_attribute_entry uuid [primary key, not null]
 }
-Ref: "mimic_entity_attribute_entries"."id_entity_attribute" > "mimic_entity_attribute"."id"
+Ref: "mimic_entity_attribute_entries"."id_entity_attribute" - "mimic_entity_attribute"."id"
+Ref: "mimic_entity_attribute_entries"."id_attribute_entry" - "mimic_attribute_entries"."id"
 
 Table mimic_attribute_items {
   id uuid [primary key, not null]
@@ -298,7 +301,7 @@ Table mimic_globals {
   id_attribute uuid [not null]
   name varchar [not null]
 }
-Ref: "mimic_globals"."id" > "mimic_entities"."id"
+Ref: "mimic_globals"."id" - "mimic_entities"."id"
 Ref: "mimic_globals"."id_attribute" > "mimic_attributes"."id"
 
 Table mimic_test_types {
@@ -306,8 +309,8 @@ Table mimic_test_types {
   id_default_rule uuid
   name varchar [not null]
 }
-Ref: "mimic_test_types"."id" > "mimic_entities"."id"
-Ref: "mimic_test_types"."id_default_rule" > "mimic_rules"."id"
+Ref: "mimic_test_types"."id" - "mimic_entities"."id"
+Ref: "mimic_test_types"."id_default_rule" >? "mimic_rules"."id"
 
 Table mimic_tests {
   id uuid [primary key, not null]
@@ -315,16 +318,16 @@ Table mimic_tests {
   id_rule uuid
   name varchar [not null]
 }
-Ref: "mimic_tests"."id" > "mimic_entities"."id"
+Ref: "mimic_tests"."id" - "mimic_entities"."id"
 Ref: "mimic_tests"."id_test_type" > "mimic_test_types"."id"
-Ref: "mimic_tests"."id_rule" > "mimic_rules"."id"
+Ref: "mimic_tests"."id_rule" >? "mimic_rules"."id"
 
 Table mimic_test_rng {
   id_test uuid [primary key, not null]
   id_rng uuid [primary key, not null]
 }
-Ref: "mimic_test_rng"."id_test" > "mimic_tests"."id"
-Ref: "mimic_test_rng"."id_rng" > "mimic_rngs"."id"
+Ref: "mimic_test_rng"."id_test" - "mimic_tests"."id"
+Ref: "mimic_test_rng"."id_rng" - "mimic_rngs"."id"
 
 Table mimic_game_states {
   id uuid [primary key, not null]
@@ -333,7 +336,7 @@ Table mimic_game_states {
   turn_filter_rule_id uuid [not null]
   turn_order_rule_id uuid [not null]
 }
-Ref: "mimic_game_states"."id" > "mimic_entities"."id"
+Ref: "mimic_game_states"."id" - "mimic_entities"."id"
 Ref: "mimic_game_states"."turn_count_by_sheet_type_rule_id" > "mimic_rules"."id"
 Ref: "mimic_game_states"."turn_filter_rule_id" > "mimic_rules"."id"
 Ref: "mimic_game_states"."turn_order_rule_id" > "mimic_rules"."id"
@@ -355,15 +358,15 @@ Table mimic_systems {
   id_delta_origin uuid
   actual_game_state uuid [not null]
 }
-Ref: "mimic_systems"."id_delta_origin" > "mimic_systems"."id"
+Ref: "mimic_systems"."id_delta_origin" >? "mimic_systems"."id"
 Ref: "mimic_systems"."actual_game_state" > "mimic_game_states"."id"
 
 Table mimic_actual_turn_members {
   id_system uuid [primary key, not null]
   id_sheet uuid [primary key, not null]
 }
-Ref: "mimic_actual_turn_members"."id_system" > "mimic_systems"."id"
-Ref: "mimic_actual_turn_members"."id_sheet" > "mimic_sheets"."id"
+Ref: "mimic_actual_turn_members"."id_system" - "mimic_systems"."id"
+Ref: "mimic_actual_turn_members"."id_sheet" - "mimic_sheets"."id"
 
 Table mimic_event_branches {
   id uuid [primary key]
@@ -371,7 +374,7 @@ Table mimic_event_branches {
   id_event_end uuid
 }
 Ref: "mimic_event_branches"."id_event_start" > "mimic_event_logs"."id"
-Ref: "mimic_event_branches"."id_event_end" > "mimic_event_logs"."id"
+Ref: "mimic_event_branches"."id_event_end" >? "mimic_event_logs"."id"
 
 Table mimic_event_logs {
   id uuid [primary key, not null]
@@ -389,7 +392,7 @@ Table mimic_event_logs {
   resolved boolean [not null]
 }
 Ref: "mimic_event_logs"."id_entity" > "mimic_entities"."id"
-Ref: "mimic_event_logs"."id_event_branch" > "mimic_event_branches"."id"
+Ref: "mimic_event_logs"."id_event_branch" >? "mimic_event_branches"."id"
 Ref: "mimic_event_logs"."id_game_state" > "mimic_game_states"."id"
 
 Table mimic_tags {
@@ -403,8 +406,8 @@ Table mimic_tag_entity {
   id_tag uuid [primary key, not null]
   id_entity uuid [primary key, not null]
 }
-Ref: "mimic_tag_entity"."id_tag" > "mimic_tags"."id"
-Ref: "mimic_tag_entity"."id_entity" > "mimic_entities"."id"
+Ref: "mimic_tag_entity"."id_tag" - "mimic_tags"."id"
+Ref: "mimic_tag_entity"."id_entity" - "mimic_entities"."id"
 
 Table mimic_entities {
   id uuid [primary key, not null]
@@ -422,7 +425,7 @@ Table mimic_entities {
   expected_uses_by_campaign integer
   expected_overwrite_by_campaign integer
 }
-Ref: "mimic_entities"."id_overrides_entity" > "mimic_entities"."id"
+Ref: "mimic_entities"."id_overrides_entity" >? "mimic_entities"."id"
 Ref: "mimic_entities"."id_creator_user" > "mimic_users"."id"
 Ref: "mimic_entities"."id_system" > "mimic_systems"."id"
 
@@ -435,7 +438,7 @@ Table mimic_maps {
   map_system enum("xyz", "qrs") [not null]
   multi_map boolean [not null]
 }
-Ref: "mimic_maps"."id" > "mimic_entities"."id"
+Ref: "mimic_maps"."id" - "mimic_entities"."id"
 
 Table mimic_map_map {
   id_map_origin uuid [primary key, not null]
@@ -445,8 +448,8 @@ Table mimic_map_map {
   expand_b integer
   expand_c integer
 }
-Ref: "mimic_map_map"."id_map_origin" > "mimic_maps"."id"
-Ref: "mimic_map_map"."id_map_destination" > "mimic_maps"."id"
+Ref: "mimic_map_map"."id_map_origin" - "mimic_maps"."id"
+Ref: "mimic_map_map"."id_map_destination" - "mimic_maps"."id"
 
 Table mimic_map_token {
   id uuid [primary key, not null]
@@ -470,8 +473,8 @@ Table mimic_map_token {
   shape_b integer
   shape_c integer
 }
-Ref: "mimic_map_token"."id" > "mimic_entities"."id"
-Ref: "mimic_map_token"."id_sheet" > "mimic_sheets"."id"
+Ref: "mimic_map_token"."id" - "mimic_entities"."id"
+Ref: "mimic_map_token"."id_sheet" >? "mimic_sheets"."id"
 Ref: "mimic_map_token"."id_map" > "mimic_maps"."id"
 
 Table mimic_description_variant_types {
@@ -492,8 +495,8 @@ Table mimic_description_description_variant {
   id_description uuid [primary key, not null]
   id_description_variant uuid [primary key, not null]
 }
-Ref: "mimic_description_description_variant"."id_description" > "mimic_descriptions"."id"
-Ref: "mimic_description_description_variant"."id_description_variant" > "mimic_description_variants"."id"
+Ref: "mimic_description_description_variant"."id_description" - "mimic_descriptions"."id"
+Ref: "mimic_description_description_variant"."id_description_variant" - "mimic_description_variants"."id"
 
 Table mimic_descriptions {
   id uuid [primary key, not null]
@@ -505,7 +508,7 @@ Table mimic_descriptions {
 Ref: "mimic_descriptions"."id_entity" > "mimic_entities"."id"
 
 Table mimic_sheet_generator {
-  id_sheet_generator uuid [primary key, not null]
+  id uuid [primary key, not null]
   id_sheet uuid [not null]
   id_generator uuid [not null]
   order integer [not null]
@@ -525,8 +528,8 @@ Table mimic_sheet_action_attribute_entries {
   id_sheet_action uuid [primary key, not null]
   id_attribute_entry uuid [primary key, not null]
 }
-Ref: "mimic_sheet_action_attribute_entries"."id_sheet_action" > "mimic_sheet_action"."id"
-Ref: "mimic_sheet_action_attribute_entries"."id_attribute_entry" > "mimic_attribute_entries"."id"
+Ref: "mimic_sheet_action_attribute_entries"."id_sheet_action" - "mimic_sheet_action"."id"
+Ref: "mimic_sheet_action_attribute_entries"."id_attribute_entry" - "mimic_attribute_entries"."id"
 
 Table mimic_sheet_type_sheet_type {
   id_sheet_type_main uuid [primary key, not null]
@@ -534,8 +537,8 @@ Table mimic_sheet_type_sheet_type {
   id_relationship_rule uuid [not null]
   relationship_start enum("pre_creating_main", "pos_creating_main")
 }
-Ref: "mimic_sheet_type_sheet_type"."id_sheet_type_main" > "mimic_sheet_types"."id"
-Ref: "mimic_sheet_type_sheet_type"."id_sheet_type_children" > "mimic_sheet_types"."id"
+Ref: "mimic_sheet_type_sheet_type"."id_sheet_type_main" - "mimic_sheet_types"."id"
+Ref: "mimic_sheet_type_sheet_type"."id_sheet_type_children" - "mimic_sheet_types"."id"
 Ref: "mimic_sheet_type_sheet_type"."id_relationship_rule" > "mimic_rules"."id"
 
 Table mimic_sheet_sheet {
