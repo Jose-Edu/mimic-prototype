@@ -1,9 +1,11 @@
-A tabela `mimic_roles` organiza os cargos do projeto. Cargos são conjutos de [[mimic_access]] que um usuário terá. A nível de sistema, define fuções de jogo como mestre ou jogador.
+A tabela `mimic_roles` organiza os cargos do projeto. Cargos são conjuntos de [[mimic_access]] que um usuário terá. A nível de sistema, define funções de jogo como mestre ou jogador.
 ## Estrutura
 
-| Nome da Coluna | Tipo    | Constraints                  | Descrição                                                                                                    |
-| -------------- | ------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| id             | uuid    | PK, FK -> [[mimic_entities]] | Identificador único do registro desta tabela.                                                                |
-| name           | varchar | -                            | Nome do cargo.                                                                                               |
-| is_default     | boolean |                              | Flag booleana que indica que o cargo deve ser dado por padrão para todo usuário criado.                      |
-| roleless_add   | boolean |                              | Flag booleana que indica que esse cargo deve ser dado para todo usuário que é criado sem nenhum outro cargo. |
+| Nome da Coluna | Tipo                                                                                                           | Constraints                  | Descrição                                                                                                    |
+| -------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| id             | uuid                                                                                                           | PK, FK -> [[mimic_entities]] | Identificador único do registro desta tabela.                                                                |
+| name           | varchar                                                                                                        | -                            | Nome do cargo.                                                                                               |
+| is_default     | boolean                                                                                                        | -                            | Flag booleana que indica que o cargo deve ser dado por padrão para todo usuário criado.                      |
+| roleless_add   | boolean                                                                                                        | -                            | Flag booleana que indica que esse cargo deve ser dado para todo usuário que é criado sem nenhum outro cargo. |
+| category       | enum("other", "actor", "master", "admin", "spectator", "open_actor", "tool_manager", "world_owner", "referee") | -                            | Categoria que representa a função do cargo no sistema.                                                       |
+| category_fit   | enum("total", "partial")                                                                                       | -                            | Descreve o grau de alinhamento entre a categoria do cargo e a sua função real.                               |

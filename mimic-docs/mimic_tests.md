@@ -9,5 +9,6 @@ A montagem de sua regra, por padrão, só soma todos os valores, podendo ser sob
 | id             | uuid    | PK, FK -> [[mimic_entities]]    | Identificador único do registro desta tabela.           |
 | name           | varchar | -                               | Nome do teste.                                          |
 | id_rule        | uuid    | FK -> [[mimic_rules]], nullable | Referência à regra de montagem personalizada. Opcional. |
+| id_test_type   | uuid    | FK -> [[mimic_test_types]]      | Referência ao tipo desse teste.                         |
 
 
