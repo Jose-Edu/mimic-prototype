@@ -15,9 +15,9 @@ ToDo:
     * Modos de execução*
     * Migrations*
     * Deltas*
-    * Mimic verify
-    * Mimic simulate
-    * Mimic rollback
-    * Mimic auto-otimize
+    * Mimic verify*
+    * Mimic simulate*
+    * Mimic rollback*
+    * Mimic auto-otimize*
 
 systems > projects?

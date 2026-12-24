@@ -1,0 +1,2 @@
+
+Módulo do Mimic focado em dar um retorno booleano de se um sistema x atende às necessidades de um app Y. A ideia é permitir que Apps que sejam compatíveis com Mimic possam validar se o sistema se encaixa para ser usado nele. Exemplo: Um sistema que se baseia 100% em colisões 3D num VTT focado em mapas 2D.

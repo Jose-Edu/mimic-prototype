@@ -1,0 +1,1 @@
+Módulo do Mimic focado em ajustar automaticamente a estrutura do sistema, deixando-o mais organizado e performático. Faria coisas como simplificar códigos de Rules, Reorganizar dependências entre entidades e etc. Nunca modificaria as regras do sistema de fato, otimizando apenas o "formato mimic" mesmo.

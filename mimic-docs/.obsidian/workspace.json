@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "61234cfd12d054d4",
+        "id": "7cbe7986878549a1",
         "type": "tabs",
         "children": [
           {
-            "id": "c29594c6659f838d",
+            "id": "d22ce0b03843bac7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "mimic_map_token.md",
+                "file": "General/Mimic Rollback.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,10 +21,28 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "mimic_map_token"
+              "title": "Mimic Rollback"
+            }
+          },
+          {
+            "id": "e3f1a0ed71aa8742",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "General/Mimic Auto-otimize.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Mimic Auto-otimize"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -86,8 +104,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "60194ac1f1d0b9f6",
@@ -192,8 +209,13 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "c29594c6659f838d",
+  "active": "e3f1a0ed71aa8742",
   "lastOpenFiles": [
+    "General/Mimic Rollback.md",
+    "General/Mimic Auto-otimize.md",
+    "General/Mimic simulate.md",
+    "General/Mimic verify.md",
+    "mimic_map_token.md",
     "mimic_event_branches.md",
     "mimic_action_type_generator_type.md",
     "mimic_actions.md",
@@ -215,11 +237,6 @@
     "mimic_systems.md",
     "General/Value Types.md",
     "mimic_value_types.md",
-    "General/Mimic Deltas.md",
-    "General/Mimic Migrations.md",
-    "General/Mimic SDK.md",
-    "General/Modos de execução.md",
-    "Rules/Rules.md",
     "General",
     "Rules"
   ]
