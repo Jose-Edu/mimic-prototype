@@ -72,7 +72,7 @@ Ref: "mimic_role_access"."id_access" - "mimic_access"."id"
 Table mimic_sheet_types {
   id uuid [primary key, not null]
   name varchar [not null]
-  category enum("other", "player", "npc", "item", "object") [not null]
+  category enum("other", "player", "npc", "item", "object", "effect") [not null]
   group_creation bool [not null]
   id_validation_rule uuid [not null]
   id_compose_rule uuid [not null]
