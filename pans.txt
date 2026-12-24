@@ -21,3 +21,5 @@ ToDo:
     * Mimic auto-otimize*
 
 systems > projects?
+
+começar testes num sqlite finalmente >:D
