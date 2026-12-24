@@ -4,17 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "2e7d5b9e1f0623d1",
+        "id": "61234cfd12d054d4",
         "type": "tabs",
         "children": [
           {
-            "id": "2fb18ba079161207",
+            "id": "c29594c6659f838d",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "mimic_map_token.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "Nova aba"
+              "title": "mimic_map_token"
             }
           }
         ]
@@ -185,15 +192,23 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "2fb18ba079161207",
+  "active": "c29594c6659f838d",
   "lastOpenFiles": [
+    "mimic_event_branches.md",
+    "mimic_action_type_generator_type.md",
+    "mimic_actions.md",
+    "mimic_attributes.md",
+    "mimic_actual_turn_members.md",
+    "mimic_action_types.md",
+    "mimic_access.md",
+    "mimic_attribute_entries.md",
+    "mimic_attribute_items.md",
     "mimic_sheet_action_attribute_entries.md",
     "mimic_sheet_type_sheet_type.md",
     "mimic_entities.md",
     "mimic_event_logs.md",
     "mimic_tests.md",
     "mimic_entity_attribute_entries.md",
-    "mimic_attributes.md",
     "mimic_rule_entity.md",
     "mimic_rules.md",
     "mimic_roles.md",
@@ -205,15 +220,7 @@
     "General/Mimic SDK.md",
     "General/Modos de execução.md",
     "Rules/Rules.md",
-    "mimic_migrations.md",
-    "mimic_generator_step_action.md",
     "General",
-    "mimic_entity_attribute.md",
-    "mimic_description_variants.md",
-    "mimic_description_description_variant.md",
-    "mimic_attribute_items.md",
-    "mimic_actions.md",
-    "mimic_action_type_generator_type.md",
     "Rules"
   ]
 }

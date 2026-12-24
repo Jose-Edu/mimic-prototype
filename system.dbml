@@ -454,7 +454,7 @@ Ref: "mimic_map_map"."id_map_destination" - "mimic_maps"."id"
 Table mimic_map_token {
   id uuid [primary key, not null]
   id_sheet uuid
-  id_map uuid [not null]
+  id_map uuid
   position_a integer [not null]
   position_b integer [not null]
   position_c integer [not null]
@@ -468,14 +468,18 @@ Table mimic_map_token {
   angle_b integer [not null] /*0-360*/
   angle_c integer [not null] /*0-360*/
   solid_level integer [not null]
-  shape enum("cube", "eplise", "ring", "line", "cone", "gout", "diamond", "triangle") [not null]
+  shape enum("cube", "eplise", "ring", "line", "cone", "prisma", "pyramid", "cylinder") [not null]
   shape_a integer
   shape_b integer
   shape_c integer
+  has_auxiliaries boolean [default: false]
+  id_main_token uuid
+  mix_shape_method enum("add", "remove")
 }
 Ref: "mimic_map_token"."id" - "mimic_entities"."id"
 Ref: "mimic_map_token"."id_sheet" >? "mimic_sheets"."id"
-Ref: "mimic_map_token"."id_map" > "mimic_maps"."id"
+Ref: "mimic_map_token"."id_map" >? "mimic_maps"."id"
+Ref: "mimic_map_token"."id_main_token" >? "mimic_map_token"."id"
 
 Table mimic_description_variant_types {
   id uuid [primary key, not null]

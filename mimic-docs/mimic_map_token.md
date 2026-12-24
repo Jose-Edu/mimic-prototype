@@ -2,23 +2,35 @@
 
 A tabela `mimic_map_token` registra um token num mapa, usando o seu sistema de posição, onde ABC generaliza as 3 variáveis de posição usadas.
 
+Variáveis size e shape usam seus campos ABC para registrarem o formato da colisão do token (A função de cada campo varia dependendo da forma escolhida).
+
+É possível mesclar várias formas para criar formas mais complexas, para isso pode se usar formas auxiliares como registros extra nessa tabela referenciando o seu main_token.
+
 ## Estrutura
 
-| Nome da Coluna | Tipo    | Constraints                | Descrição                                                     |
-| -------------- | ------- | -------------------------- | ------------------------------------------------------------- |
-| id             | uuid    | PK                         | Identificador único do registro desta tabela.                 |
-| id_sheet       | uuid    | FK -> [[mimic_sheets]], Nullable | Ficha no qual o token referencia. Null se não representa uma. |
-| id_map         | uuid    | FK -> [[mimic_maps]]             | Mapa onde o token está.                                       |
-| position_a     | integer | -                          | Coordenada A do token no mapa.                                |
-| position_b     | integer | -                          | Coordenada B do token no mapa.                                |
-| position_c     | integer | -                          | Coordenada C do token no mapa.                                |
-| size_a         | integer | -                          | Tamanho do token no eixo A.                                   |
-| size_b         | integer | -                          | Tamanho do token no eixo B.                                   |
-| size_c         | integer | -                          | Tamanho de token no eixo C.                                   |
-| origin_a       | integer | -                          | Posição de origem no eixo A.                                  |
-| origin_b       | integer | -                          | Posição de origem no eixo B.                                  |
-| origin_c       | integer | -                          | Posição de origem no eixo C.                                  |
-| angle_a        | integer | -                          | Rotação do token de 0 a 360 no eixo A.                        |
-| angle_b        | integer | -                          | Rotação do token de 0 a 360 no eixo B.                        |
-| angle_c        | integer | -                          | Rotação do token de 0 a 360 no eixo C.                        |
+| Nome da Coluna   | Tipo                                                                            | Constraints                        | Descrição                                                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| id               | uuid                                                                            | PK                                 | Identificador único do registro desta tabela.                                                                                                                           |
+| id_sheet         | uuid                                                                            | FK -> [[mimic_sheets]], Nullable   | Ficha no qual o token referencia. Null se não representa uma.                                                                                                           |
+| id_map           | uuid                                                                            | FK -> [[mimic_maps]], Nullable     | Mapa onde o token está. Null se for uma forma auxilar.                                                                                                                  |
+| position_a       | integer                                                                         | -                                  | Coordenada A do token no mapa.                                                                                                                                          |
+| position_b       | integer                                                                         | -                                  | Coordenada B do token no mapa.                                                                                                                                          |
+| position_c       | integer                                                                         | -                                  | Coordenada C do token no mapa.                                                                                                                                          |
+| size_a           | integer                                                                         | -                                  | Tamanho do token no eixo A.                                                                                                                                             |
+| size_b           | integer                                                                         | -                                  | Tamanho do token no eixo B.                                                                                                                                             |
+| size_c           | integer                                                                         | -                                  | Tamanho de token no eixo C.                                                                                                                                             |
+| origin_a         | integer                                                                         | -                                  | Posição de origem no eixo A. A posição é relativa a origem do main_token, se houver.                                                                                    |
+| origin_b         | integer                                                                         | -                                  | Posição de origem no eixo B. A posição é relativa a origem do main_token, se houver.                                                                                    |
+| origin_c         | integer                                                                         | -                                  | Posição de origem no eixo C. A posição é relativa a origem do main_token, se houver.                                                                                    |
+| angle_a          | integer                                                                         | -                                  | Rotação do token de 0 a 360 no eixo A.                                                                                                                                  |
+| angle_b          | integer                                                                         | -                                  | Rotação do token de 0 a 360 no eixo B.                                                                                                                                  |
+| angle_c          | integer                                                                         | -                                  | Rotação do token de 0 a 360 no eixo C.                                                                                                                                  |
+| solid_level      | integer                                                                         | -                                  | Nível de solidificação, usado para mapear com o que aplica a colisão. Só colide com valores maiores ao iguais. Determina camada de sobreposição para formas auxiliares. |
+| shape            | enum("cube", "eplise", "ring", "line", "cone", "prisma", "pyramid", "cylinder") | -                                  | Forma do token.                                                                                                                                                         |
+| shape_a          | integer                                                                         | -                                  | Variável A de forma.                                                                                                                                                    |
+| shape_b          | integer                                                                         | -                                  | Variável B de forma.                                                                                                                                                    |
+| shape_c          | integer                                                                         | -                                  | Variável C de forma.                                                                                                                                                    |
+| has_auxiliaries  | boolean                                                                         | Default True                       | Define se esse token possui formas auxiliares                                                                                                                           |
+| id_main_token    | uuid                                                                            | FK ->[[mimic_map_token]], Nullable | Referência ao main_token, se houver.                                                                                                                                    |
+| mix_shape_method | enum("add", "remove")                                                           | Nullable                           | Aplicável para formas auxiliares. Define se essa camada adiciona mais colisão ou se é usada como máscara de corte.                                                      |
 
