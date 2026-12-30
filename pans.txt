@@ -1,5 +1,11 @@
 ToDo:
 
+* Game stages
+* Sheet group types
+* game states categories
+* revisar turnos em game states
+* relação de rngs com lista de entidades ou atributos
+
 * Criar artigos:
     * SDK*
     * Value Types*
