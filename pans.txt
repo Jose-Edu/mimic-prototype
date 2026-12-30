@@ -2,6 +2,7 @@ ToDo:
 
 * map types?
 * systems > projects/games?
+* ciclos ?
 
 * add categorias:
  - generator_types / generator_types_steps
@@ -13,9 +14,10 @@ ToDo:
  - description_variant_types
  - sheet_type_sheet_type
 
-* revisar turnos em game states
+* revisar turnos em game states > criar turnos (relac sheets, sheet_groups. remove on game states)
 * relação de rngs com lista de entidades ou atributos
-* revisar o que se perdeu durante as mudanças
+* revisar o que se perdeu durante as mudanças:
+ - gerenciamento de estado
 
 * docs desatualizadas:
     + mimic_sheet_group_type
