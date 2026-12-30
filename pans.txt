@@ -1,10 +1,34 @@
 ToDo:
 
-* Game stages
-* Sheet group types
-* game states categories
+* map types?
+* systems > projects/games?
+
+* add categorias:
+ - generator_types / generator_types_steps
+ - action_types
+ - globals
+ - test_types
+ - tags 
+ - maps
+ - description_variant_types
+ - sheet_type_sheet_type
+
 * revisar turnos em game states
 * relação de rngs com lista de entidades ou atributos
+* revisar o que se perdeu durante as mudanças
+
+* docs desatualizadas:
+    + mimic_sheet_group_type
+    * mimic_sheet_groups
+    * mimic_attributes
+    * mimic_test_types
+    * mimic_tests
+    + mimic_game_stages
+    + mimic_game_stage_game_state
+    * mimic_game_states
+    * mimic_systems
+
+começar testes num sqlite finalmente >:D
 
 * Criar artigos:
     * SDK*
@@ -25,7 +49,3 @@ ToDo:
     * Mimic simulate*
     * Mimic rollback*
     * Mimic auto-otimize*
-
-systems > projects?
-
-começar testes num sqlite finalmente >:D

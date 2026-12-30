@@ -94,11 +94,26 @@ Table mimic_sheets {
 Ref: "mimic_sheets"."id" - "mimic_entities"."id"
 Ref: "mimic_sheets"."id_sheet_type" > "mimic_sheet_types"."id"
 
+Table mimic_sheet_group_type {
+  id uuid [primary key, not null]
+  category enum("other", "party", "set", "temporary_sheet_category") [not null]
+  name varchar [not null]
+  min_members integer
+  max_members integer
+  id_sheet_type uuid
+  id_validation_rule uuid
+}
+Ref: "mimic_sheet_group_type"."id" - "mimic_entities"."id"
+Ref: "mimic_sheet_group_type"."id_sheet_type" >? "mimic_sheet_types"."id"
+Ref: "mimic_sheet_group_type"."id_validation_rule" >? "mimic_rules"."id"
+
 Table mimic_sheet_groups {
   id uuid [primary key, not null]
-  name varchar [not null]
+  id_group_type uuid [not null]
+  name varchar
 }
 Ref: "mimic_sheet_groups"."id" - "mimic_entities"."id"
+Ref: "mimic_sheet_groups"."id_group_type" > "mimic_sheet_group_type"."id"
 
 Table mimic_sheet_group_sheet {
   id_sheet_group uuid [primary key, not null]
@@ -241,6 +256,8 @@ Table mimic_attributes {
   id_value_rule uuid [not null]
   name varchar [not null]
   value_type uuid [not null]
+  category_fit enum("total", "partial") [not null]
+  category enum("other", "none", "narrative_characteristic", "physical_vigor", "mental_vigor", "mystical_vigor", "physical_capacity", "mental_capacity", "mystical_capacity") [not null]
   expected_value_number number
   expected_value_string varchar
   expected_value_boolean boolean
@@ -255,6 +272,8 @@ Table mimic_attributes {
   max_size_value integer
   expected_min_size_value integer
   expected_max_size_value integer
+  best_value integer
+  worst_value integer
 }
 Ref: "mimic_attributes"."id" - "mimic_entities"."id"
 Ref: "mimic_attributes"."id_value_rule" > "mimic_rules"."id"
@@ -306,21 +325,37 @@ Ref: "mimic_globals"."id_attribute" > "mimic_attributes"."id"
 
 Table mimic_test_types {
   id uuid [primary key, not null]
-  id_default_rule uuid
+  id_default_final_value_rule uuid
+  id_default_success_validation_rule uuid
+  id_default_fail_validation_rule uuid
+  id_default_critical_success_validation_rule uuid
+  id_default_critical_fail_validation_rule uuid
   name varchar [not null]
 }
 Ref: "mimic_test_types"."id" - "mimic_entities"."id"
-Ref: "mimic_test_types"."id_default_rule" >? "mimic_rules"."id"
+Ref: "mimic_test_types"."id_default_final_value_rule" >? "mimic_rules"."id"
+Ref: "mimic_test_types"."id_default_success_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_test_types"."id_default_fail_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_test_types"."id_default_critical_success_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_test_types"."id_default_critical_fail_validation_rule" >? "mimic_rules"."id"
 
 Table mimic_tests {
   id uuid [primary key, not null]
   id_test_type uuid [not null]
-  id_rule uuid
+  id_final_value_rule uuid
+  id_success_validation_rule uuid
+  id_fail_validation_rule uuid
+  id_critical_success_validation_rule uuid
+  id_critical_fail_validation_rule uuid
   name varchar [not null]
 }
 Ref: "mimic_tests"."id" - "mimic_entities"."id"
 Ref: "mimic_tests"."id_test_type" > "mimic_test_types"."id"
-Ref: "mimic_tests"."id_rule" >? "mimic_rules"."id"
+Ref: "mimic_tests"."id_final_value_rule" >? "mimic_rules"."id"
+Ref: "mimic_tests"."id_success_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_tests"."id_fail_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_tests"."id_critical_success_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_tests"."id_critical_fail_validation_rule" >? "mimic_rules"."id"
 
 Table mimic_test_rng {
   id_test uuid [primary key, not null]
@@ -329,9 +364,26 @@ Table mimic_test_rng {
 Ref: "mimic_test_rng"."id_test" - "mimic_tests"."id"
 Ref: "mimic_test_rng"."id_rng" - "mimic_rngs"."id"
 
+Table mimic_game_stages {
+  id uuid [primary key, not null]
+  name varchar [not null]
+  type enum("pre_game", "in_game", "pos_game") [not null]
+  order integer [not null]
+}
+Ref: "mimic_game_stages"."id" - "mimic_entities"."id"
+
+Table mimic_game_stage_game_state {
+  id_game_stage uuid [primary key, not null]
+  id_game_state uuid [primary key, not null]
+}
+Ref: "mimic_game_stage_game_state"."id_game_stage" - "mimic_game_stages"."id"
+Ref: "mimic_game_stage_game_state"."id_game_state" - "mimic_game_states"."id"
+
 Table mimic_game_states {
   id uuid [primary key, not null]
   name varchar [not null]
+  category_fit enum("total", "partial") [not null]
+  category enum("other", "default", "open_roleplay", "tatical_combat", "narrative_combat", "negotiation", "puzzle", "gimmick", "exploration") [not null]
   turn_count_by_sheet_type_rule_id uuid [not null]
   turn_filter_rule_id uuid [not null]
   turn_order_rule_id uuid [not null]
@@ -356,10 +408,12 @@ Table mimic_systems {
   session_number_expected integer
   players_count_expected integer
   id_delta_origin uuid
-  actual_game_state uuid [not null]
+  initial_game_state uuid [not null]
+  initial_game_stage uuid [not null]
 }
 Ref: "mimic_systems"."id_delta_origin" >? "mimic_systems"."id"
-Ref: "mimic_systems"."actual_game_state" > "mimic_game_states"."id"
+Ref: "mimic_systems"."initial_game_state" > "mimic_game_states"."id"
+Ref: "mimic_systems"."initial_game_stage" > "mimic_game_stages"."id"
 
 Table mimic_actual_turn_members {
   id_system uuid [primary key, not null]
