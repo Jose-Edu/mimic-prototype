@@ -1,8 +1,5 @@
 ToDo:
 
-* revisar o que se perdeu durante as mudanças:
- - gerenciamento de estado
-
 * docs desatualizadas:
     + mimic_sheet_group_type
     * mimic_sheet_groups
@@ -34,6 +31,13 @@ ToDo:
     + mimic_attribute_instances
     * mimic_attribute_entries
     * mimic_rngs
+    * mimic_access
+    * mimic_sheet_types
+    * mimic_generator_type_steps
+    * mimic_generator_steps
+    * mimic_rules
+    * mimic_rule_entity
+    - actual_turn_members
 
 começar testes num sqlite finalmente >:D
 

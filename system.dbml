@@ -52,6 +52,7 @@ Table mimic_access {
   id_game_state uuid
   scope enum("self", "same", "other") [not null]
   can_read boolean [not null]
+  can_read_events boolean [not null]
   can_use boolean [not null]
   can_update boolean [not null]
   can_create boolean [not null]
@@ -73,16 +74,13 @@ Table mimic_sheet_types {
   id uuid [primary key, not null]
   name varchar [not null]
   category enum("other", "player", "npc", "item", "object", "effect") [not null]
-  group_creation bool [not null]
   id_validation_rule uuid [not null]
   id_compose_rule uuid [not null]
-  id_is_created_rule uuid
   id_base_generator uuid
   id_default_group uuid
 }
 Ref: "mimic_sheet_types"."id" - "mimic_entities"."id"
 Ref: "mimic_sheet_types"."id_validation_rule" > "mimic_rules"."id"
-Ref: "mimic_sheet_types"."id_is_created_rule" >? "mimic_rules"."id"
 Ref: "mimic_sheet_types"."id_compose_rule" > "mimic_rules"."id"
 Ref: "mimic_sheet_types"."id_base_generator" >? "mimic_generators"."id"
 Ref: "mimic_sheet_types"."id_default_group" >? "mimic_sheet_groups"."id"
@@ -126,7 +124,7 @@ Ref: "mimic_sheet_group_sheet"."id_sheet" - "mimic_sheets"."id"
 Table mimic_generator_types {
   id uuid [primary key, not null]
   name varchar [not null]
-  category enum("other", "class", "genetics", "capabilities", "style", "variant") [not null]
+  category enum("other", "class", "genetics", "capabilities", "style", "variant", "base_content") [not null]
   id_validation_rule uuid [not null]
   id_compose_rule uuid [not null]
 }
@@ -138,12 +136,12 @@ Table mimic_generator_type_steps {
   id uuid [primary key, not null]
   id_generator_type uuid [not null]
   category enum("other", "level", "creation_step", "evolution", "specialization")
-  id_validation_rule uuid [not null]
+  id_default_trigger_rule uuid
   name varchar [not null]
 }
 Ref: "mimic_generator_type_steps"."id" - "mimic_entities"."id"
 Ref: "mimic_generator_type_steps"."id_generator_type" > "mimic_generator_types"."id"
-Ref: "mimic_generator_type_steps"."id_validation_rule" > "mimic_rules"."id"
+Ref: "mimic_generator_type_steps"."id_default_trigger_rule" >? "mimic_rules"."id"
 
 Table mimic_generators {
   id uuid [primary key, not null]
@@ -159,13 +157,13 @@ Table mimic_generator_steps {
   id uuid [primary key, not null]
   id_generator uuid [not null]
   id_generator_type_step uuid [not null]
-  id_validation_rule uuid
+  id_trigger_rule uuid
   name varchar [not null]
 }
 Ref: "mimic_generator_steps"."id" - "mimic_entities"."id"
 Ref: "mimic_generator_steps"."id_generator" > "mimic_generators"."id"
 Ref: "mimic_generator_steps"."id_generator_type_step" > "mimic_generator_type_steps"."id"
-Ref: "mimic_generator_steps"."id_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_generator_steps"."id_trigger_rule" >? "mimic_rules"."id"
 
 Table mimic_generator_step_action {
   id uuid [primary key, not null]
@@ -224,7 +222,8 @@ Table mimic_rules {
   is_passive boolean [default: false]
   id_trigger_rule uuid
   rule jsonb /*ast*/
-  relationship_strategy enum("manual", "by_name", "by_name_map")
+  dependencies_strategy enum("manual", "by_name")
+  relationship_strategy enum("manual", "by_name")
   trigger_strategy enum("before", "after", "overwrite")
 }
 Ref: "mimic_rules"."id" - "mimic_entities"."id"
@@ -234,7 +233,7 @@ Table mimic_rule_entity {
   id uuid [primary key, not null]
   id_rule uuid [not null]
   id_entity uuid [not null]
-  resolve_method enum("manual", "context") [not null]
+  resolve_method enum("manual", "strategy") [not null]
   value_type uuid [not null]
   internal_name varchar [not null]
 }
@@ -445,18 +444,9 @@ Table mimic_projects {
   players_count_expected integer
   id_delta_origin uuid
   initial_game_state uuid [not null]
-  initial_game_stage uuid [not null]
 }
 Ref: "mimic_projects"."id_delta_origin" >? "mimic_projects"."id"
 Ref: "mimic_projects"."initial_game_state" > "mimic_game_states"."id"
-Ref: "mimic_projects"."initial_game_stage" > "mimic_game_stages"."id"
-
-Table mimic_actual_turn_members {
-  id_project uuid [primary key, not null]
-  id_sheet uuid [primary key, not null]
-}
-Ref: "mimic_actual_turn_members"."id_project" - "mimic_projects"."id"
-Ref: "mimic_actual_turn_members"."id_sheet" - "mimic_sheets"."id"
 
 Table mimic_event_branches {
   id uuid [primary key]
@@ -504,7 +494,7 @@ Table mimic_entities {
   created_at timestamp [not null]
   updated_at timestamp [not null]
   id_project uuid [not null]
-  id_creator_user uuid [not null]
+  id_creator_user uuid
   emphasis_level enum("hidden", "common", "featured") [not null]
   id_overrides_entity uuid
   table_name varchar [not null] /*ex: generators, rules, roles etc*/
@@ -513,10 +503,11 @@ Table mimic_entities {
   expected_creations_by_campaign integer
   expected_updates_by_campaign integer
   expected_uses_by_campaign integer
+  expected_deletes_by_campaign integer
   expected_overwrite_by_campaign integer
 }
 Ref: "mimic_entities"."id_overrides_entity" >? "mimic_entities"."id"
-Ref: "mimic_entities"."id_creator_user" > "mimic_users"."id"
+Ref: "mimic_entities"."id_creator_user" >? "mimic_users"."id"
 Ref: "mimic_entities"."id_project" > "mimic_projects"."id"
 
 Table mimic_map_types {
