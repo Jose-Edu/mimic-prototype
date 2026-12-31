@@ -126,6 +126,7 @@ Ref: "mimic_sheet_group_sheet"."id_sheet" - "mimic_sheets"."id"
 Table mimic_generator_types {
   id uuid [primary key, not null]
   name varchar [not null]
+  category enum("other", "class", "genetics", "capabilities", "style", "variant") [not null]
   id_validation_rule uuid [not null]
   id_compose_rule uuid [not null]
 }
@@ -136,6 +137,7 @@ Ref: "mimic_generator_types"."id_compose_rule" > "mimic_rules"."id"
 Table mimic_generator_type_steps {
   id uuid [primary key, not null]
   id_generator_type uuid [not null]
+  category enum("other", "level", "creation_step", "evolution", "specialization")
   id_validation_rule uuid [not null]
   name varchar [not null]
 }
@@ -185,20 +187,28 @@ Ref: "mimic_sheet_type_generator_type"."id_generator_type" > "mimic_generator_ty
 Table mimic_action_types {
   id uuid [primary key, not null]
   name varchar [not null]
-  id_validation_rule uuid [not null]
+  default_category_origin enum("other", "any", "physical", "mystical", "mental", "by_chance") [not null]
+  default_category_application enum("other", "any", "narrative", "mechanical") [not null]
+  default_category enum("other", "movement", "combat", "item_management", "sensitivity", "usage") [not null]
+  id_default_validation_rule uuid
 }
 Ref: "mimic_action_types"."id" - "mimic_entities"."id"
-Ref: "mimic_action_types"."id_validation_rule" > "mimic_rules"."id"
+Ref: "mimic_action_types"."id_default_validation_rule" >? "mimic_rules"."id"
 
 Table mimic_actions {
   id uuid [primary key, not null]
   id_action_type uuid [not null]
   name varchar [not null]
+  category_origin enum("other", "any", "physical", "mystical", "mental", "by_chance")
+  category_application enum("other", "any", "narrative", "mechanical")
+  category enum("other", "movement", "combat", "item_management", "sensitivity", "usage")
+  id_validation_rule uuid [not null]
   id_action_rule uuid [not null]
 }
 Ref: "mimic_actions"."id" - "mimic_entities"."id"
 Ref: "mimic_actions"."id_action_type" > "mimic_action_types"."id"
 Ref: "mimic_actions"."id_action_rule" > "mimic_rules"."id"
+Ref: "mimic_actions"."id_validation_rule" > "mimic_rules"."id"
 
 Table mimic_action_type_generator_type {
   id_action_type uuid [primary key, not null]
@@ -319,6 +329,9 @@ Ref: "mimic_attribute_items"."id_attribute_composable" > "mimic_attributes"."id"
 Table mimic_globals {
   id uuid [primary key, not null]
   id_attribute uuid [not null]
+  category_application enum("other", "any", "narrative", "mechanical") [not null]
+  category_fit enum("total", "partial") [not null]
+  category enum("other", "counter", "timer", "constant", "event") [not null]
   name varchar [not null]
 }
 Ref: "mimic_globals"."id" - "mimic_entities"."id"
@@ -573,6 +586,7 @@ Ref: "mimic_map_token"."id_main_token" >? "mimic_map_token"."id"
 Table mimic_description_variant_types {
   id uuid [primary key, not null]
   id_project uuid [not null]
+  category enum("other", "idiom", "style", "size", "context") [not null]
   name varchar [not null]
 }
 Ref: "mimic_description_variant_types"."id_project" > "mimic_projects"."id"
@@ -628,6 +642,7 @@ Table mimic_sheet_type_sheet_type {
   id_sheet_type_main uuid [primary key, not null]
   id_sheet_type_children uuid [primary key, not null]
   id_relationship_rule uuid [not null]
+  category enum("other", "ownership", "joint_action", "relationship", "dependency") [not null]
 }
 Ref: "mimic_sheet_type_sheet_type"."id_sheet_type_main" - "mimic_sheet_types"."id"
 Ref: "mimic_sheet_type_sheet_type"."id_sheet_type_children" - "mimic_sheet_types"."id"

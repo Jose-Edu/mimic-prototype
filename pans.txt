@@ -1,14 +1,5 @@
 ToDo:
 
-* add categorias:
- - generator_types / generator_types_steps
- - action_types
- - globals
- - test_types
- - tags 
- - description_variant_types
- - sheet_type_sheet_type
-
 * relação de rngs com lista de entidades ou atributos
 * revisar o que se perdeu durante as mudanças:
  - gerenciamento de estado
@@ -36,6 +27,11 @@ ToDo:
     * mimic_sheet_group_sheet
     + mimic_turn_types
     + mimic_turns
+    * mimic_action_types
+    * mimic_actions
+    * mimic_globals
+    * mimic_sheet_type_sheet_type
+    * mimic_description_variant_types
 
 começar testes num sqlite finalmente >:D
 
