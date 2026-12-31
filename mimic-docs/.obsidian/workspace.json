@@ -4,45 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "7cbe7986878549a1",
+        "id": "c7016c4ad85c0eab",
         "type": "tabs",
         "children": [
           {
-            "id": "d22ce0b03843bac7",
+            "id": "d901d6290e037cd4",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "General/Mimic Rollback.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Mimic Rollback"
-            }
-          },
-          {
-            "id": "e3f1a0ed71aa8742",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "General/Mimic Auto-otimize.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Mimic Auto-otimize"
+              "title": "Nova aba"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -209,34 +184,34 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "e3f1a0ed71aa8742",
+  "active": "e92885238681c732",
   "lastOpenFiles": [
-    "General/Mimic Rollback.md",
+    "mimic_tests.md",
+    "mimic_test_types.md",
+    "mimic_attributes.md",
+    "mimic_sheet_groups.md",
+    "mimic_sheet_group_types.md",
+    "mimic_access.md",
     "General/Mimic Auto-otimize.md",
+    "General/Mimic Rollback.md",
     "General/Mimic simulate.md",
     "General/Mimic verify.md",
     "mimic_map_token.md",
     "mimic_event_branches.md",
     "mimic_action_type_generator_type.md",
     "mimic_actions.md",
-    "mimic_attributes.md",
     "mimic_actual_turn_members.md",
     "mimic_action_types.md",
-    "mimic_access.md",
     "mimic_attribute_entries.md",
     "mimic_attribute_items.md",
     "mimic_sheet_action_attribute_entries.md",
     "mimic_sheet_type_sheet_type.md",
     "mimic_entities.md",
     "mimic_event_logs.md",
-    "mimic_tests.md",
     "mimic_entity_attribute_entries.md",
     "mimic_rule_entity.md",
     "mimic_rules.md",
     "mimic_roles.md",
-    "mimic_systems.md",
-    "General/Value Types.md",
-    "mimic_value_types.md",
     "General",
     "Rules"
   ]

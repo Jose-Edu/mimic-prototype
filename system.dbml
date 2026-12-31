@@ -96,7 +96,7 @@ Table mimic_sheet_group_types {
   id uuid [primary key, not null]
   category enum("other", "party", "set", "temporary_sheet_category", "turn_register") [not null]
   name varchar [not null]
-  min_members integer
+  min_members integer [default: 0]
   max_members integer
   id_sheet_type uuid
   id_validation_rule uuid

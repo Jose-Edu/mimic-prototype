@@ -1,11 +1,6 @@
 ToDo:
 
 * docs desatualizadas:
-    + mimic_sheet_group_type
-    * mimic_sheet_groups
-    * mimic_attributes
-    * mimic_test_types
-    * mimic_tests
     + mimic_game_stages
     + mimic_game_stage_game_state
     * mimic_game_states
@@ -37,7 +32,6 @@ ToDo:
     * mimic_generator_steps
     * mimic_rules
     * mimic_rule_entity
-    - actual_turn_members
 
 começar testes num sqlite finalmente >:D
 
