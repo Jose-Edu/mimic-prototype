@@ -252,9 +252,12 @@ Table mimic_rngs {
   num_step integer
   final_values integer[] [not null]
   type enum("other", "dice", "deck", "spinner") [not null]
+  id_list_mapping_attribute uuid
+  attribute_entries_origin_table varchar
 }
 Ref: "mimic_rngs"."id" - "mimic_entities"."id"
 Ref: "mimic_rngs"."id_filter_rule" >? "mimic_rules"."id"
+Ref: "mimic_rngs"."id_list_mapping_attribute" >? "mimic_attributes"."id"
 
 Table mimic_value_types {
   id uuid [primary key, not null]
@@ -302,6 +305,8 @@ Ref: "mimic_entity_attribute"."id_attribute" > "mimic_attributes"."id"
 
 Table mimic_attribute_entries {
   id uuid [primary key, not null]
+  id_attribute uuid [not null]
+  origin_table varchar [not null]
   attribute_number number
   attribute_string varchar
   attribute_boolean boolean
@@ -309,6 +314,7 @@ Table mimic_attribute_entries {
   order integer [default: 1]
 }
 Ref: "mimic_attribute_entries"."attribute_entity" >? "mimic_entities"."id"
+Ref: "mimic_attribute_entries"."id_attribute" > "mimic_attributes"."id"
 
 Table mimic_entity_attribute_entries {
   id_entity_attribute uuid [primary key, not null]

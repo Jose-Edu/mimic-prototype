@@ -1,6 +1,5 @@
 ToDo:
 
-* relação de rngs com lista de entidades ou atributos
 * revisar o que se perdeu durante as mudanças:
  - gerenciamento de estado
 
@@ -32,6 +31,9 @@ ToDo:
     * mimic_globals
     * mimic_sheet_type_sheet_type
     * mimic_description_variant_types
+    + mimic_attribute_instances
+    * mimic_attribute_entries
+    * mimic_rngs
 
 começar testes num sqlite finalmente >:D
 

@@ -10,20 +10,14 @@
       {
         "name": "mimic_migrations",
         "schemaName": "public",
-        "x": 3960,
-        "y": 616
+        "x": 3984,
+        "y": 640
       },
       {
         "name": "mimic_users",
         "schemaName": "public",
-        "x": 1072,
+        "x": 1064,
         "y": 72
-      },
-      {
-        "name": "mimic_user_system",
-        "schemaName": "public",
-        "x": 16,
-        "y": 16
       },
       {
         "name": "mimic_user_role",
@@ -40,13 +34,13 @@
       {
         "name": "mimic_roles",
         "schemaName": "public",
-        "x": 1072,
+        "x": 1064,
         "y": 216
       },
       {
         "name": "mimic_access",
         "schemaName": "public",
-        "x": 7392,
+        "x": 8264,
         "y": 56
       },
       {
@@ -58,20 +52,20 @@
       {
         "name": "mimic_sheet_types",
         "schemaName": "public",
-        "x": 3960,
+        "x": 3984,
         "y": 72
       },
       {
         "name": "mimic_sheets",
         "schemaName": "public",
-        "x": 4904,
+        "x": 4800,
         "y": 72
       },
       {
         "name": "mimic_sheet_groups",
         "schemaName": "public",
-        "x": 5648,
-        "y": 1112
+        "x": 5832,
+        "y": 72
       },
       {
         "name": "mimic_sheet_group_sheet",
@@ -82,322 +76,301 @@
       {
         "name": "mimic_generator_types",
         "schemaName": "public",
-        "x": 1072,
+        "x": 1064,
         "y": 488
       },
       {
         "name": "mimic_generator_type_steps",
         "schemaName": "public",
-        "x": 2520,
-        "y": 320
+        "x": 2496,
+        "y": 96
       },
       {
         "name": "mimic_generators",
         "schemaName": "public",
-        "x": 2520,
-        "y": 112
+        "x": 2496,
+        "y": 352
       },
       {
         "name": "mimic_generator_steps",
         "schemaName": "public",
-        "x": 4904,
-        "y": 696
+        "x": 4800,
+        "y": 520
       },
       {
         "name": "mimic_generator_step_action",
         "schemaName": "public",
-        "x": 3960,
+        "x": 3984,
         "y": 440
       },
       {
         "name": "mimic_sheet_type_generator_type",
         "schemaName": "public",
-        "x": 4904,
-        "y": 216
+        "x": 4800,
+        "y": 760
       },
       {
         "name": "mimic_action_types",
         "schemaName": "public",
-        "x": 1072,
-        "y": 696
+        "x": 1064,
+        "y": 728
       },
       {
         "name": "mimic_actions",
         "schemaName": "public",
-        "x": 2520,
-        "y": 528
+        "x": 2496,
+        "y": 560
       },
       {
         "name": "mimic_action_type_generator_type",
         "schemaName": "public",
         "x": 16,
-        "y": 720
+        "y": 752
       },
       {
         "name": "mimic_rules",
         "schemaName": "public",
         "x": 16,
-        "y": 888
+        "y": 920
       },
       {
         "name": "mimic_rule_entity",
         "schemaName": "public",
-        "x": 7392,
+        "x": 8264,
         "y": 448
       },
       {
         "name": "mimic_rngs",
         "schemaName": "public",
-        "x": 1072,
-        "y": 1584
+        "x": 1064,
+        "y": 1568
       },
       {
         "name": "mimic_value_types",
         "schemaName": "public",
         "x": 16,
-        "y": 1216
+        "y": 1248
       },
       {
         "name": "mimic_attributes",
         "schemaName": "public",
-        "x": 7392,
+        "x": 8264,
         "y": 720
       },
       {
         "name": "mimic_entity_attribute",
         "schemaName": "public",
-        "x": 8936,
+        "x": 9808,
         "y": 16
       },
       {
         "name": "mimic_attribute_items",
         "schemaName": "public",
-        "x": 8936,
+        "x": 9808,
         "y": 184
       },
       {
         "name": "mimic_globals",
         "schemaName": "public",
-        "x": 8936,
+        "x": 9808,
         "y": 392
       },
       {
         "name": "mimic_test_types",
         "schemaName": "public",
-        "x": 1072,
-        "y": 864
+        "x": 1064,
+        "y": 992
       },
       {
         "name": "mimic_tests",
         "schemaName": "public",
-        "x": 2520,
-        "y": 736
+        "x": 2496,
+        "y": 896
       },
       {
         "name": "mimic_test_rng",
         "schemaName": "public",
         "x": 16,
-        "y": 1536
+        "y": 1568
       },
       {
         "name": "mimic_game_states",
         "schemaName": "public",
-        "x": 1072,
-        "y": 1040
-      },
-      {
-        "name": "mimic_systems",
-        "schemaName": "public",
-        "x": 2520,
-        "y": 960
+        "x": 1064,
+        "y": 2160
       },
       {
         "name": "mimic_actual_turn_members",
         "schemaName": "public",
         "x": 16,
-        "y": 1816
+        "y": 1848
       },
       {
         "name": "mimic_event_logs",
         "schemaName": "public",
-        "x": 7392,
+        "x": 8264,
         "y": 1504
       },
       {
         "name": "mimic_tags",
         "schemaName": "public",
-        "x": 3960,
-        "y": 952
+        "x": 3984,
+        "y": 1032
       },
       {
         "name": "mimic_tag_entity",
         "schemaName": "public",
         "x": 16,
-        "y": 1960
+        "y": 1992
       },
       {
         "name": "mimic_entities",
         "schemaName": "public",
-        "x": 6648,
+        "x": 7480,
         "y": 72
       },
       {
         "name": "mimic_maps",
         "schemaName": "public",
-        "x": 1072,
-        "y": 2256
+        "x": 3984,
+        "y": 1416
       },
       {
         "name": "mimic_map_map",
         "schemaName": "public",
         "x": 16,
-        "y": 2104
+        "y": 2136
       },
       {
         "name": "mimic_map_token",
         "schemaName": "public",
-        "x": 5648,
-        "y": 96
+        "x": 5832,
+        "y": 272
       },
       {
         "name": "mimic_description_variant_types",
         "schemaName": "public",
-        "x": 3960,
-        "y": 1128
+        "x": 3984,
+        "y": 1208
       },
       {
         "name": "mimic_description_variants",
         "schemaName": "public",
-        "x": 4904,
-        "y": 1040
+        "x": 4800,
+        "y": 1088
       },
       {
         "name": "mimic_description_description_variant",
         "schemaName": "public",
         "x": 16,
-        "y": 2376
+        "y": 2408
       },
       {
         "name": "mimic_descriptions",
         "schemaName": "public",
-        "x": 7392,
-        "y": 2272
+        "x": 8264,
+        "y": 2000
       },
       {
         "name": "mimic_sheet_generator",
         "schemaName": "public",
-        "x": 5648,
-        "y": 912
+        "x": 5832,
+        "y": 1080
       },
       {
         "name": "mimic_sheet_action",
         "schemaName": "public",
-        "x": 5648,
-        "y": 1288
+        "x": 5832,
+        "y": 1744
       },
       {
         "name": "mimic_sheet_type_sheet_type",
         "schemaName": "public",
-        "x": 1072,
-        "y": 1344
+        "x": 1064,
+        "y": 1296
       },
       {
         "name": "mimic_sheet_sheet",
         "schemaName": "public",
-        "x": 5648,
-        "y": 1464
+        "x": 5832,
+        "y": 1288
       },
       {
         "name": "mimic_attribute_entries",
         "schemaName": "public",
-        "x": 7392,
-        "y": 2000
+        "x": 8264,
+        "y": 2256
       },
       {
         "name": "mimic_entity_attribute_entries",
         "schemaName": "public",
         "x": 16,
-        "y": 1392
+        "y": 1424
       },
       {
         "name": "mimic_sheet_action_attribute_entries",
         "schemaName": "public",
         "x": 16,
-        "y": 2512
+        "y": 2544
       },
       {
         "name": "mimic_event_branches",
         "schemaName": "public",
-        "x": 8936,
-        "y": 568
-      },
-      {
-        "name": "mimic_sheet_group_type",
-        "schemaName": "public",
-        "x": 4904,
-        "y": 424
+        "x": 9808,
+        "y": 664
       },
       {
         "name": "mimic_game_stages",
         "schemaName": "public",
-        "x": 1072,
-        "y": 1968
+        "x": 1064,
+        "y": 1952
       },
       {
         "name": "mimic_game_stage_game_state",
         "schemaName": "public",
         "x": 16,
-        "y": 1680
+        "y": 1712
+      },
+      {
+        "name": "mimic_user_project",
+        "schemaName": "public",
+        "x": 16,
+        "y": 16
+      },
+      {
+        "name": "mimic_sheet_group_types",
+        "schemaName": "public",
+        "x": 4800,
+        "y": 216
+      },
+      {
+        "name": "mimic_turn_types",
+        "schemaName": "public",
+        "x": 5832,
+        "y": 1536
+      },
+      {
+        "name": "mimic_turns",
+        "schemaName": "public",
+        "x": 6872,
+        "y": 72
+      },
+      {
+        "name": "mimic_projects",
+        "schemaName": "public",
+        "x": 2496,
+        "y": 1248
+      },
+      {
+        "name": "mimic_map_types",
+        "schemaName": "public",
+        "x": 2496,
+        "y": 1960
       }
     ],
     "tableGroupCollapseStates": [],
     "stickyNoteLayouts": [],
     "referencePaths": [
-      {
-        "firstFieldNames": [
-          "id_system"
-        ],
-        "firstTableName": "mimic_migrations",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_user"
-        ],
-        "firstTableName": "mimic_user_system",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_users",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_system"
-        ],
-        "firstTableName": "mimic_user_system",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
       {
         "firstFieldNames": [
           "id_user"
@@ -970,21 +943,6 @@
       },
       {
         "firstFieldNames": [
-          "id_validation_rule"
-        ],
-        "firstTableName": "mimic_action_types",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
           "id"
         ],
         "firstTableName": "mimic_actions",
@@ -1345,21 +1303,6 @@
       },
       {
         "firstFieldNames": [
-          "id_default_rule"
-        ],
-        "firstTableName": "mimic_test_types",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "0..1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
           "id"
         ],
         "firstTableName": "mimic_tests",
@@ -1386,21 +1329,6 @@
         "secondTableName": "mimic_test_types",
         "secondSchemaName": "public",
         "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_rule"
-        ],
-        "firstTableName": "mimic_tests",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "0..1",
         "checkPoints": []
       },
       {
@@ -1450,81 +1378,6 @@
       },
       {
         "firstFieldNames": [
-          "turn_count_by_sheet_type_rule_id"
-        ],
-        "firstTableName": "mimic_game_states",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "turn_filter_rule_id"
-        ],
-        "firstTableName": "mimic_game_states",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "turn_order_rule_id"
-        ],
-        "firstTableName": "mimic_game_states",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_delta_origin"
-        ],
-        "firstTableName": "mimic_systems",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
-        "secondSchemaName": "public",
-        "secondRelation": "0..1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_system"
-        ],
-        "firstTableName": "mimic_actual_turn_members",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
           "id_sheet"
         ],
         "firstTableName": "mimic_actual_turn_members",
@@ -1549,21 +1402,6 @@
           "id"
         ],
         "secondTableName": "mimic_entities",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_system"
-        ],
-        "firstTableName": "mimic_tags",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
         "secondSchemaName": "public",
         "secondRelation": "1",
         "checkPoints": []
@@ -1624,21 +1462,6 @@
           "id"
         ],
         "secondTableName": "mimic_users",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_system"
-        ],
-        "firstTableName": "mimic_entities",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
         "secondSchemaName": "public",
         "secondRelation": "1",
         "checkPoints": []
@@ -1731,21 +1554,6 @@
         "secondTableName": "mimic_maps",
         "secondSchemaName": "public",
         "secondRelation": "0..1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_system"
-        ],
-        "firstTableName": "mimic_description_variant_types",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_systems",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
         "checkPoints": []
       },
       {
@@ -2097,66 +1905,6 @@
         "firstFieldNames": [
           "id"
         ],
-        "firstTableName": "mimic_sheet_group_type",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_entities",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_sheet_type"
-        ],
-        "firstTableName": "mimic_sheet_group_type",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_sheet_types",
-        "secondSchemaName": "public",
-        "secondRelation": "0..1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_validation_rule"
-        ],
-        "firstTableName": "mimic_sheet_group_type",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_rules",
-        "secondSchemaName": "public",
-        "secondRelation": "0..1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id_group_type"
-        ],
-        "firstTableName": "mimic_sheet_groups",
-        "firstSchemaName": "public",
-        "firstRelation": "*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "mimic_sheet_group_type",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
         "firstTableName": "mimic_game_stages",
         "firstSchemaName": "public",
         "firstRelation": "1",
@@ -2200,9 +1948,429 @@
       },
       {
         "firstFieldNames": [
+          "id_main_token"
+        ],
+        "firstTableName": "mimic_map_token",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_map_token",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_project"
+        ],
+        "firstTableName": "mimic_migrations",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_user"
+        ],
+        "firstTableName": "mimic_user_project",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_users",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_project"
+        ],
+        "firstTableName": "mimic_user_project",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "mimic_sheet_group_types",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_entities",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_sheet_type"
+        ],
+        "firstTableName": "mimic_sheet_group_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_sheet_types",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_validation_rule"
+        ],
+        "firstTableName": "mimic_sheet_group_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_group_type"
+        ],
+        "firstTableName": "mimic_sheet_groups",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_sheet_group_types",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_default_validation_rule"
+        ],
+        "firstTableName": "mimic_action_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_validation_rule"
+        ],
+        "firstTableName": "mimic_actions",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_default_final_value_rule"
+        ],
+        "firstTableName": "mimic_test_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_default_success_validation_rule"
+        ],
+        "firstTableName": "mimic_test_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_default_fail_validation_rule"
+        ],
+        "firstTableName": "mimic_test_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_default_critical_success_validation_rule"
+        ],
+        "firstTableName": "mimic_test_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_default_critical_fail_validation_rule"
+        ],
+        "firstTableName": "mimic_test_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_final_value_rule"
+        ],
+        "firstTableName": "mimic_tests",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_success_validation_rule"
+        ],
+        "firstTableName": "mimic_tests",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_fail_validation_rule"
+        ],
+        "firstTableName": "mimic_tests",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_critical_success_validation_rule"
+        ],
+        "firstTableName": "mimic_tests",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_critical_fail_validation_rule"
+        ],
+        "firstTableName": "mimic_tests",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_rules",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "mimic_turn_types",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_entities",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_game_state"
+        ],
+        "firstTableName": "mimic_turn_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_game_states",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_game_stage"
+        ],
+        "firstTableName": "mimic_turn_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_game_stages",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_sheet_group_type"
+        ],
+        "firstTableName": "mimic_turn_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_sheet_group_types",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "mimic_turns",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_entities",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_turn_type"
+        ],
+        "firstTableName": "mimic_turns",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_turn_types",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_sheet_group"
+        ],
+        "firstTableName": "mimic_turns",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_sheet_groups",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_delta_origin"
+        ],
+        "firstTableName": "mimic_projects",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
           "initial_game_state"
         ],
-        "firstTableName": "mimic_systems",
+        "firstTableName": "mimic_projects",
         "firstSchemaName": "public",
         "firstRelation": "*",
         "secondFieldNames": [
@@ -2217,7 +2385,7 @@
         "firstFieldNames": [
           "initial_game_stage"
         ],
-        "firstTableName": "mimic_systems",
+        "firstTableName": "mimic_projects",
         "firstSchemaName": "public",
         "firstRelation": "*",
         "secondFieldNames": [
@@ -2230,17 +2398,122 @@
       },
       {
         "firstFieldNames": [
-          "id_main_token"
+          "id_project"
         ],
-        "firstTableName": "mimic_map_token",
+        "firstTableName": "mimic_actual_turn_members",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_project"
+        ],
+        "firstTableName": "mimic_tags",
         "firstSchemaName": "public",
         "firstRelation": "*",
         "secondFieldNames": [
           "id"
         ],
-        "secondTableName": "mimic_map_token",
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_project"
+        ],
+        "firstTableName": "mimic_entities",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "mimic_map_types",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_entities",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_expected_game_state"
+        ],
+        "firstTableName": "mimic_map_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_game_states",
         "secondSchemaName": "public",
         "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_expected_game_stage"
+        ],
+        "firstTableName": "mimic_map_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_game_stages",
+        "secondSchemaName": "public",
+        "secondRelation": "0..1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_map_type"
+        ],
+        "firstTableName": "mimic_maps",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_map_types",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_project"
+        ],
+        "firstTableName": "mimic_description_variant_types",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "mimic_projects",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
         "checkPoints": []
       }
     ],
