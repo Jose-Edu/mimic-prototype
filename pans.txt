@@ -1,20 +1,14 @@
 ToDo:
 
-* map types?
-* systems > projects/games?
-* ciclos ?
-
 * add categorias:
  - generator_types / generator_types_steps
  - action_types
  - globals
  - test_types
  - tags 
- - maps
  - description_variant_types
  - sheet_type_sheet_type
 
-* revisar turnos em game states > criar turnos (relac sheets, sheet_groups. remove on game states)
 * relação de rngs com lista de entidades ou atributos
 * revisar o que se perdeu durante as mudanças:
  - gerenciamento de estado
@@ -29,6 +23,19 @@ ToDo:
     + mimic_game_stage_game_state
     * mimic_game_states
     * mimic_systems
+    * mimic_maps
+    + mimic_map_types
+    * mimic_systems > mimic_projects
+    * mimic_migrations
+    * mimic_user_system > mimic_user_project
+    * mimic_actual_turn_members
+    * mimic_tags
+    * mimic_entities
+    * mimic_description_variant_types
+    * mimic_value_types
+    * mimic_sheet_group_sheet
+    + mimic_turn_types
+    + mimic_turns
 
 começar testes num sqlite finalmente >:D
 
@@ -38,8 +45,7 @@ começar testes num sqlite finalmente >:D
     * Entities / Tags / Descrições
     * Rules*
     * Fichas / Atributos / Ações / Geradores
-    * Globais
-    * Game states
+    * Globais / Game states / Game stages
     * Testes / RNG
     * Mapas
     * Usuários, Roles e permissões

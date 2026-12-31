@@ -1,26 +1,26 @@
 Table mimic_migrations {
   id uuid [primary key, not null]
-  id_system uuid [not null]
+  id_project uuid [not null]
   mimic_version varchar [not null]
   created_at timestamp [not null]
   updated_at timestamp [not null]
   migration_name varchar [not null]
   resolved boolean [default: false]
-  new_system_version varchar
+  new_project_version varchar
 }
-Ref: "mimic_migrations"."id_system" > "mimic_systems"."id"
+Ref: "mimic_migrations"."id_project" > "mimic_projects"."id"
 
 Table mimic_users {
   id uuid [primary key, not null]
   name varchar [not null]
 }
 
-Table mimic_user_system {
+Table mimic_user_project {
   id_user uuid [primary key, not null]
-  id_system uuid [primary key, not null]
+  id_project uuid [primary key, not null]
 }
-Ref: "mimic_user_system"."id_user" - "mimic_users"."id"
-Ref: "mimic_user_system"."id_system" - "mimic_systems"."id"
+Ref: "mimic_user_project"."id_user" - "mimic_users"."id"
+Ref: "mimic_user_project"."id_project" - "mimic_projects"."id"
 
 Table mimic_user_role {
   id_user uuid [primary key, not null]
@@ -94,18 +94,18 @@ Table mimic_sheets {
 Ref: "mimic_sheets"."id" - "mimic_entities"."id"
 Ref: "mimic_sheets"."id_sheet_type" > "mimic_sheet_types"."id"
 
-Table mimic_sheet_group_type {
+Table mimic_sheet_group_types {
   id uuid [primary key, not null]
-  category enum("other", "party", "set", "temporary_sheet_category") [not null]
+  category enum("other", "party", "set", "temporary_sheet_category", "turn_register") [not null]
   name varchar [not null]
   min_members integer
   max_members integer
   id_sheet_type uuid
   id_validation_rule uuid
 }
-Ref: "mimic_sheet_group_type"."id" - "mimic_entities"."id"
-Ref: "mimic_sheet_group_type"."id_sheet_type" >? "mimic_sheet_types"."id"
-Ref: "mimic_sheet_group_type"."id_validation_rule" >? "mimic_rules"."id"
+Ref: "mimic_sheet_group_types"."id" - "mimic_entities"."id"
+Ref: "mimic_sheet_group_types"."id_sheet_type" >? "mimic_sheet_types"."id"
+Ref: "mimic_sheet_group_types"."id_validation_rule" >? "mimic_rules"."id"
 
 Table mimic_sheet_groups {
   id uuid [primary key, not null]
@@ -113,11 +113,12 @@ Table mimic_sheet_groups {
   name varchar
 }
 Ref: "mimic_sheet_groups"."id" - "mimic_entities"."id"
-Ref: "mimic_sheet_groups"."id_group_type" > "mimic_sheet_group_type"."id"
+Ref: "mimic_sheet_groups"."id_group_type" > "mimic_sheet_group_types"."id"
 
 Table mimic_sheet_group_sheet {
   id_sheet_group uuid [primary key, not null]
   id_sheet uuid [primary key, not null]
+  order integer [default: 1]
 }
 Ref: "mimic_sheet_group_sheet"."id_sheet_group" - "mimic_sheet_groups"."id"
 Ref: "mimic_sheet_group_sheet"."id_sheet" - "mimic_sheets"."id"
@@ -248,7 +249,7 @@ Ref: "mimic_rngs"."id_filter_rule" >? "mimic_rules"."id"
 Table mimic_value_types {
   id uuid [primary key, not null]
   value_type enum("number", "string", "boolean", "entity") [not null]
-  struct_type enum("value", "list", "consumable", "enum", "key_value") [not null]
+  struct_type enum("value", "list", "consumable", "enum", "key_value", "counter") [not null]
 }
 
 Table mimic_attributes {
@@ -384,26 +385,42 @@ Table mimic_game_states {
   name varchar [not null]
   category_fit enum("total", "partial") [not null]
   category enum("other", "default", "open_roleplay", "tatical_combat", "narrative_combat", "negotiation", "puzzle", "gimmick", "exploration") [not null]
-  turn_count_by_sheet_type_rule_id uuid [not null]
-  turn_filter_rule_id uuid [not null]
-  turn_order_rule_id uuid [not null]
 }
 Ref: "mimic_game_states"."id" - "mimic_entities"."id"
-Ref: "mimic_game_states"."turn_count_by_sheet_type_rule_id" > "mimic_rules"."id"
-Ref: "mimic_game_states"."turn_filter_rule_id" > "mimic_rules"."id"
-Ref: "mimic_game_states"."turn_order_rule_id" > "mimic_rules"."id"
 
-Table mimic_systems {
+Table mimic_turn_types {
+  id uuid [primary key, not null]
+  id_game_state uuid
+  id_game_stage uuid
+  id_sheet_group_type uuid
+}
+Ref: "mimic_turn_types"."id" - "mimic_entities"."id"
+Ref: "mimic_turn_types"."id_game_state" >? "mimic_game_states"."id"
+Ref: "mimic_turn_types"."id_game_stage" >? "mimic_game_stages"."id"
+Ref: "mimic_turn_types"."id_sheet_group_type" >? "mimic_sheet_group_types"."id"
+
+Table mimic_turns {
+  id uuid [primary key, not null]
+  id_turn_type uuid [not null]
+  id_sheet_group uuid [not null]
+  is_active boolean [default: true]
+}
+Ref: "mimic_turns"."id" - "mimic_entities"."id"
+Ref: "mimic_turns"."id_turn_type" > "mimic_turn_types"."id"
+Ref: "mimic_turns"."id_sheet_group" > "mimic_sheet_groups"."id"
+
+Table mimic_projects {
   id uuid [primary key, not null]
   mimic_version varchar [not null]
   name varchar [not null]
-  system_version varchar [not null]
-  author varchar [not null]
-  system_hash varchar
+  project_version varchar [not null]
+  author varchar
+  publisher varchar
+  project_hash varchar
   created_at timestamp [not null]
   updated_at timestamp [not null]
   type enum("root", "delta") [not null]
-  category enum("other", "draft", "full_system", "adventure", "engine", "scenario", "expansion", "variant", "extra_rule_set", "campaign_data") [not null]
+  category enum("other", "draft", "full_project", "adventure", "engine", "scenario", "expansion", "variant", "extra_rule_set", "campaign_data") [not null]
   play_minutes_expected integer
   session_number_expected integer
   players_count_expected integer
@@ -411,15 +428,15 @@ Table mimic_systems {
   initial_game_state uuid [not null]
   initial_game_stage uuid [not null]
 }
-Ref: "mimic_systems"."id_delta_origin" >? "mimic_systems"."id"
-Ref: "mimic_systems"."initial_game_state" > "mimic_game_states"."id"
-Ref: "mimic_systems"."initial_game_stage" > "mimic_game_stages"."id"
+Ref: "mimic_projects"."id_delta_origin" >? "mimic_projects"."id"
+Ref: "mimic_projects"."initial_game_state" > "mimic_game_states"."id"
+Ref: "mimic_projects"."initial_game_stage" > "mimic_game_stages"."id"
 
 Table mimic_actual_turn_members {
-  id_system uuid [primary key, not null]
+  id_project uuid [primary key, not null]
   id_sheet uuid [primary key, not null]
 }
-Ref: "mimic_actual_turn_members"."id_system" - "mimic_systems"."id"
+Ref: "mimic_actual_turn_members"."id_project" - "mimic_projects"."id"
 Ref: "mimic_actual_turn_members"."id_sheet" - "mimic_sheets"."id"
 
 Table mimic_event_branches {
@@ -451,10 +468,10 @@ Ref: "mimic_event_logs"."id_game_state" > "mimic_game_states"."id"
 
 Table mimic_tags {
   id uuid [primary key, not null]
-  id_system uuid [not null]
+  id_project uuid [not null]
   name varchar [not null]
 }
-Ref: "mimic_tags"."id_system" > "mimic_systems"."id"
+Ref: "mimic_tags"."id_project" > "mimic_projects"."id"
 
 Table mimic_tag_entity {
   id_tag uuid [primary key, not null]
@@ -467,7 +484,7 @@ Table mimic_entities {
   id uuid [primary key, not null]
   created_at timestamp [not null]
   updated_at timestamp [not null]
-  id_system uuid [not null]
+  id_project uuid [not null]
   id_creator_user uuid [not null]
   emphasis_level enum("hidden", "common", "featured") [not null]
   id_overrides_entity uuid
@@ -481,18 +498,36 @@ Table mimic_entities {
 }
 Ref: "mimic_entities"."id_overrides_entity" >? "mimic_entities"."id"
 Ref: "mimic_entities"."id_creator_user" > "mimic_users"."id"
-Ref: "mimic_entities"."id_system" > "mimic_systems"."id"
+Ref: "mimic_entities"."id_project" > "mimic_projects"."id"
+
+Table mimic_map_types {
+  id uuid [primary key, not null]
+  name uuid [not null]
+  category enum("other", "world_map", "regional_map", "dungeon_map", "gimmick_map", "feature_map")
+  default_size_a integer
+  default_size_b integer
+  default_size_c integer
+  default_map_project enum("xyz", "qrs")
+  default_multi_map boolean
+  id_expected_game_state uuid
+  id_expected_game_stage uuid
+}
+Ref: "mimic_map_types"."id" - "mimic_entities"."id"
+Ref: "mimic_map_types"."id_expected_game_state" >? "mimic_game_states"."id"
+Ref: "mimic_map_types"."id_expected_game_stage" >? "mimic_game_stages"."id"
 
 Table mimic_maps {
   id uuid [primary key, not null]
-  name varchar [not null]
-  size_a integer [not null]
-  size_b integer [not null]
-  size_c integer [not null]
-  map_system enum("xyz", "qrs") [not null]
-  multi_map boolean [not null]
+  id_map_type uuid [not null]
+  name varchar
+  size_a integer
+  size_b integer
+  size_c integer
+  map_project enum("xyz", "qrs")
+  multi_map boolean
 }
 Ref: "mimic_maps"."id" - "mimic_entities"."id"
+Ref: "mimic_maps"."id_map_type" > "mimic_map_types"."id"
 
 Table mimic_map_map {
   id_map_origin uuid [primary key, not null]
@@ -537,10 +572,10 @@ Ref: "mimic_map_token"."id_main_token" >? "mimic_map_token"."id"
 
 Table mimic_description_variant_types {
   id uuid [primary key, not null]
-  id_system uuid [not null]
+  id_project uuid [not null]
   name varchar [not null]
 }
-Ref: "mimic_description_variant_types"."id_system" > "mimic_systems"."id"
+Ref: "mimic_description_variant_types"."id_project" > "mimic_projects"."id"
 
 Table mimic_description_variants {
   id uuid [primary key, not null]
