@@ -1,38 +1,5 @@
 ToDo:
 
-* docs desatualizadas:
-    + mimic_game_stages
-    + mimic_game_stage_game_state
-    * mimic_game_states
-    * mimic_systems
-    * mimic_maps
-    + mimic_map_types
-    * mimic_systems > mimic_projects
-    * mimic_migrations
-    * mimic_user_system > mimic_user_project
-    * mimic_actual_turn_members
-    * mimic_tags
-    * mimic_entities
-    * mimic_description_variant_types
-    * mimic_value_types
-    * mimic_sheet_group_sheet
-    + mimic_turn_types
-    + mimic_turns
-    * mimic_action_types
-    * mimic_actions
-    * mimic_globals
-    * mimic_sheet_type_sheet_type
-    * mimic_description_variant_types
-    + mimic_attribute_instances
-    * mimic_attribute_entries
-    * mimic_rngs
-    * mimic_access
-    * mimic_sheet_types
-    * mimic_generator_type_steps
-    * mimic_generator_steps
-    * mimic_rules
-    * mimic_rule_entity
-
 começar testes num sqlite finalmente >:D
 
 * Criar artigos:
