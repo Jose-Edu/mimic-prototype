@@ -3,4 +3,4 @@ Deltas são ramificações de um sistema, servem para criar variantes, isolar co
 
 São criadas através de comandos ao SDK e podem ser registradas em migrações de forma conjunta a sua base, ou separada.
 
-Os registros dos deltas ficam na própria tabela do sistema: [[mimic_systems]], sendo tratados como um sistema a parte.
+Os registros dos deltas ficam na própria tabela do sistema: [[mimic_projects]], sendo tratados como um sistema a parte.

@@ -4,10 +4,13 @@ A tabela `mimic_game_states` armazena os possíveis estados do jogo do sistema. 
 
 ## Estrutura
 
-| Nome da Coluna     | Tipo    | Constraints                  | Descrição                                            |
-| ------------------ | ------- | ---------------------------- | ---------------------------------------------------- |
-| id                 | uuid    | PK, FK -> [[mimic_entities]] | Identificador único do registro desta tabela.        |
-| name               | varchar | -                            | Nome do estado de jogo.                              |
-| turn_count_rule_id | uuid    | FK -> [[mimic_rules]]              | Regra que define a quantidade de usuários por turno. |
-| turn_order_rule_id | uuid    | FK -> [[mimic_rules]]              | Regra que define a ordem dos turnos.                 |
+| Nome da Coluna | Tipo                                                                                                                               | Constraints                  | Descrição                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------- |
+| id             | uuid                                                                                                                               | PK, FK -> [[mimic_entities]] | Identificador único do registro desta tabela. |
+| name           | varchar                                                                                                                            | -                            | Nome do estado de jogo.                       |
+| category_fit   | enum("total", "partial")                                                                                                           | -                            | Categoria ou valor permitido para este campo. |
+| category       | enum("other", "default", "open_roleplay", "tatical_combat", "narrative_combat", "negotiation", "puzzle", "gimmick", "exploration") | -                            | Categoria ou valor permitido para este campo. |
 
+## Relacionamentos
+
+- `id` referencia [[mimic_entities]].
